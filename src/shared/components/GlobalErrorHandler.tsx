@@ -1,5 +1,4 @@
 import { type ReactNode, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { configureHttpClient } from '@shared/services/httpClient'
 import { useAppDispatch, useAppSelector } from '@/app/store'
 import { clearCredentials } from '@features/auth/store/authSlice'
@@ -12,7 +11,6 @@ interface GlobalErrorHandlerProps {
 
 export function GlobalErrorHandler({ children }: GlobalErrorHandlerProps) {
   const dispatch = useAppDispatch()
-  const navigate = useNavigate()
   const token = useAppSelector((state) => state.auth.token)
   const { toastError } = useToast()
 
@@ -22,13 +20,13 @@ export function GlobalErrorHandler({ children }: GlobalErrorHandlerProps) {
       onUnauthorized: () => {
         dispatch(clearCredentials())
         toastError('Your session has expired. Please log in again.')
-        navigate('/login', { replace: true })
+        window.location.replace('/login')
       },
       onApiError: (error: ApiError) => {
         toastError(error.message)
       },
     })
-  }, [token, dispatch, navigate, toastError])
+  }, [token, dispatch, toastError])
 
   return <>{children}</>
 }

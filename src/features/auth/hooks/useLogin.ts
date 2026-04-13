@@ -11,6 +11,7 @@ export function useLogin() {
   return useMutation({
     mutationFn: authApi.login,
     onSuccess: (data) => {
+      console.log('[useLogin] API response:', data)
       dispatch(setCredentials(data))
       navigate('/', { replace: true })
     },

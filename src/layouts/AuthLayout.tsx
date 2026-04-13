@@ -1,7 +1,11 @@
-import { Outlet } from 'react-router-dom'
+import { Navigate, Outlet } from 'react-router-dom'
 import { Bot } from 'lucide-react'
+import { useAppSelector } from '@/app/store'
 
 export function AuthLayout() {
+  const token = useAppSelector((state) => state.auth.token)
+  if (token) return <Navigate to="/" replace />
+
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
       <div className="w-full max-w-md">

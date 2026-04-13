@@ -32,8 +32,8 @@ export function LoginForm() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Welcome back</CardTitle>
-        <CardDescription>Sign in to your account to continue</CardDescription>
+        <CardTitle>Bem vindo(a)!</CardTitle>
+        <CardDescription>Faça logina na sua conta para continuar</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -51,7 +51,7 @@ export function LoginForm() {
           </div>
 
           <div className="space-y-1">
-            <Label htmlFor="password">Password</Label>
+            <Label htmlFor="password">Senha</Label>
             <Input
               id="password"
               type="password"
@@ -71,13 +71,13 @@ export function LoginForm() {
 
           <Button type="submit" className="w-full" disabled={isPending}>
             {isPending ? <LoadingSpinner size="sm" className="mr-2" /> : null}
-            Sign in
+            Login
           </Button>
 
           <p className="text-center text-sm text-muted-foreground">
-            Don&apos;t have an account?{' '}
+            Não tem uma conta?{' '}
             <Link to="/register" className="text-primary hover:underline">
-              Create one
+              Crie uma
             </Link>
           </p>
         </form>
